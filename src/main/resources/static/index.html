@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Перевірка логіна ЛР4</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 760px;
+            margin: 40px auto;
+            padding: 0 20px;
+            color: #222;
+        }
+        h1 { color: #1a4d7a; }
+        .panel {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 8px;
+            width: 60%;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+        #result {
+            min-height: 28px;
+            padding: 10px;
+            background: #f2f2f2;
+            border-radius: 4px;
+        }
+        code {
+            background: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        .note {
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Перевірка зайнятості логіна</h1>
+    <p class="note">Навчальний стенд до лабораторної роботи №4 (CWE-89, варіант 3).</p>
+
+    <div class="panel">
+        <p>
+            <label for="mode">Режим застосунку:</label>
+            <select id="mode">
+                <option value="/check">Виправлений варіант</option>
+                <option value="/check-vulnerable">Вразливий варіант</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="login"></label>
+            <input id="login" placeholder="Введіть логін">
+            <button onclick="checkLogin()">Перевірити</button>
+        </p>
+
+        <h3 id="result">Тут з'явиться результат</h3>
+
+        <div class="panel">
+            <p><strong>Приклади для демонстрації:</strong></p>
+            <ul>
+                <li><code>admin</code> — штатний запит</li>
+                <li><code>admin' AND 1=1--</code> — ін'єкція, істина</li>
+                <li><code>admin' AND 1=0--</code> — ін'єкція, хибність</li>
+                <li><code>O'Brien</code> — апостроф у законному значенні</li>
+            </ul>
+        </div>
+
+        <script>
+            async function checkLogin() {
+                const login = document.getElementById('login').value;
+                const endpoint = document.getElementById('mode').value;
+                const url = endpoint + '?login=' + encodeURIComponent(login);
+
+                const response = await fetch(url);
+                document.getElementById('result').textContent = await response.text();
+            }
+        </script>
+    </div>
+</body>
+</html>
